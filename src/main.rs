@@ -1,7 +1,7 @@
-mod day1;
+mod day2;
 
 fn main()
 {
     //day1::run_test();
-    day1::run_from_file("day1_input.txt");
+    day2::run("roygbv");
 }
