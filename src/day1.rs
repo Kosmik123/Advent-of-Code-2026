@@ -66,9 +66,13 @@ pub fn run(input: &str)
         println!("Produkt {}: {} sztuk", prod.id ,prod.count )
     }
 
+    println!();
     println!("Najczęstsze to: {}, {} i {}", product_counts[0].id,  product_counts[1].id,  product_counts[2].id);
     println!("Ich iloczyn to: {}", product_counts[0].id *  product_counts[1].id * product_counts[2].id);
+    println!();
+    let last = product_counts.len() - 1;
 
+
+    println!("Najrzadsze to: {}, {} i {}", product_counts[last].id,  product_counts[last-1].id,  product_counts[last-2].id);
+    println!("Iloczyn najrzadszych to: {}", product_counts[last].id *  product_counts[last-1].id * product_counts[last-2].id);
 }
-
-
