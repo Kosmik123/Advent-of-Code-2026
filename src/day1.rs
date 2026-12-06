@@ -5,7 +5,7 @@ struct ProductCount
     count: u32,
 }
 
-pub fn run()
+pub fn run_test()
 {
     let input = "
 57
@@ -30,7 +30,12 @@ pub fn run()
 43
 76
     ".trim();
+    run(input);
+}
 
+
+pub fn run(input: &str)
+{
     let mut product_counts = Vec::<ProductCount>::new();
     for line in input.lines()
     {
