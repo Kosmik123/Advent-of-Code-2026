@@ -1,3 +1,4 @@
+use std::fs;
 
 struct ProductCount
 {
@@ -34,6 +35,13 @@ pub fn run_test()
 }
 
 
+pub fn run_from_file(path: &str)
+{
+    let content = fs::read_to_string(path).expect("File reading error!");
+    run(&content);
+}
+
+
 pub fn run(input: &str)
 {
     let mut product_counts = Vec::<ProductCount>::new();
@@ -62,3 +70,5 @@ pub fn run(input: &str)
     println!("Ich iloczyn to: {}", product_counts[0].id *  product_counts[1].id * product_counts[2].id);
 
 }
+
+
