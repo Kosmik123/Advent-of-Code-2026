@@ -1,28 +1,35 @@
 use std::collections::HashSet;
 
 
-pub fn count_all_instructions(input: &str)
+pub fn count_all_instructions(input: &str) -> usize
 {
     let mut total_count = 0;
     for line in input.lines()
     {
         total_count += count_instructions_for_barcode(line);
     }
-    println!("Total count: {total_count}");
+    return total_count;
 }
 
-fn count_instructions_for_barcode(line: &str) -> usize
+pub fn count_instructions_for_whole_barcode(input: &str) -> usize
 {
-    let min_size = get_distinct_characters_count(line);
-    for sequence_length in min_size..line.len()
+    let long_barcode = input.lines().collect::<String>();
+    return count_instructions_for_barcode(&long_barcode);
+}
+
+
+fn count_instructions_for_barcode(barcode: &str) -> usize
+{
+    let min_size = get_distinct_characters_count(barcode);
+    for sequence_length in min_size..barcode.len()
     {
-        if try_create_sequence(line, sequence_length)
+        if try_create_sequence(barcode, sequence_length)
         {
             return sequence_length;
         }
     }
 
-    return line.len();
+    return barcode.len();
 }
 
 fn get_distinct_characters_count(text: &str) -> usize

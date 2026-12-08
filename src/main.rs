@@ -14,5 +14,6 @@ fn load_input(day: u8) -> String
 fn main()
 {
     let input = load_input(4);
-    day4::count_all_instructions(&input);
+    let count = day4::count_instructions_for_whole_barcode(&input);
+    println!("Total count: {count}");
 }
