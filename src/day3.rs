@@ -11,7 +11,7 @@ pub fn count_squares(input: &str, include_skewed: bool)
         return grid[y].as_bytes()[x] == b'#';
     };
 
-    let find_squares = |origin_x: usize, origin_y: usize | 
+    let find_squares_grid_aligned = |origin_x: usize, origin_y: usize | 
     {
         let mut count = 0;
         let max_x_offset = width - origin_x - 1;
@@ -55,6 +55,8 @@ pub fn count_squares(input: &str, include_skewed: bool)
     };
     
     let mut total_count = 0;
+
+    
     for row in 0..height
     {
         for col in 0..width
@@ -63,7 +65,7 @@ pub fn count_squares(input: &str, include_skewed: bool)
             {
                 if include_skewed
                 {
-                    total_count += find_squares(col, row);
+                    total_count += find_squares_grid_aligned(col, row);
                 }
                 else
                 {
