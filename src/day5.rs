@@ -10,7 +10,26 @@ pub enum FancyMicrowaveButton
     Backspace,
 }
 
-pub fn run(input: &str)
+
+impl FancyMicrowaveButton 
+{
+    pub fn evaluate(&self, num: u32) -> u32
+    {
+        match self 
+        {
+            FancyMicrowaveButton::Append(a) => num * 10 + a.to_digit(10).unwrap() ,
+            FancyMicrowaveButton::Multiply(f) => num * f.to_digit(10).unwrap() ,
+            FancyMicrowaveButton::Divide(q) => num / q.to_digit(10).unwrap(),
+            FancyMicrowaveButton::Replace { find, replace } => num.to_string().replace(*find, &replace.to_string()).parse::<u32>().unwrap(),
+            FancyMicrowaveButton::Octal => format!("{num:o}").parse::<u32>().unwrap(),
+            FancyMicrowaveButton::Backspace => num / 10,
+        };
+        return num;
+    }
+}
+
+
+pub fn run(input: &str) 
 {
     let mut available_buttons = Vec::<FancyMicrowaveButton>::new();
     for button_code in input.split_whitespace()
