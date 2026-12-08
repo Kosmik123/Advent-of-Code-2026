@@ -33,9 +33,14 @@ pub fn count_squares(input: &str, include_skewed: bool)
 
         for offset in 1..=max_offset
         {
-            if is_tree_u(origin_x, origin_y + offset) && is_tree_u(origin_x + offset, origin_y) && is_tree_u(origin_x + offset, origin_y + offset)
+            if is_tree_u(origin_x + offset, origin_y) && is_tree_u(origin_x, origin_y + offset) && is_tree_u(origin_x + offset, origin_y + offset)
             {
+                println!("Tree ({origin_x}, {origin_y}), with offset={offset} is tree");
                 count += 1;
+            }
+            else 
+            {
+                println!("Tree ({origin_x}, {origin_y}), with offset={offset} is NOT tree");
             }
         }
         return count;
@@ -47,7 +52,7 @@ pub fn count_squares(input: &str, include_skewed: bool)
         let mut count = 0;
         let max_x_offset1 = width - origin_x - 1;
         let max_y_offset1 = height - origin_y - 1;
-        let max_offset1 = max_x_offset1.min(max_y_offset1) as isize;
+        let max_offset1 = width.max(height) as isize;
 
         let offset2_start = -(origin_x as isize);
         let offset2_end = origin_y as isize;
@@ -55,7 +60,8 @@ pub fn count_squares(input: &str, include_skewed: bool)
         let origin_x = origin_x as isize;
         let origin_y = origin_y as isize;
 
-        for primary_offset in 1..max_offset1 
+
+        for primary_offset in 1..max_offset1
         {
             for secondary_offset in 0..=primary_offset
             {
@@ -63,12 +69,12 @@ pub fn count_squares(input: &str, include_skewed: bool)
                     is_tree(origin_x + secondary_offset, origin_y + primary_offset) && 
                      is_tree(origin_x + secondary_offset + primary_offset, origin_y - secondary_offset + primary_offset)
                 {
-                    println!("Tree ({origin_x}, {origin_y}, with primary={primary_offset}, secondary_offset={secondary_offset} is tree");
+                    println!("Tree ({origin_x}, {origin_y}), with primary={primary_offset}, secondary={secondary_offset} is tree");
                     count += 1;
                 }
                 else 
                 {
-                    println!("Tree ({origin_x}, {origin_y}, with primary={primary_offset}, secondary_offset={secondary_offset} is NOT tree");
+                    println!("Tree ({origin_x}, {origin_y}), with primary={primary_offset}, secondary={secondary_offset} is NOT tree");
                 }
             }
         }
