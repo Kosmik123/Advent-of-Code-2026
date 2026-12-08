@@ -52,7 +52,6 @@ pub fn run(input: &str)
         if button_code.starts_with('[') && button_code.ends_with(']')
         {
             let trimmed_code = &button_code[1..button_code.len() - 1];
-            println!("{}",trimmed_code);
             let button = parse_button(trimmed_code);
             available_buttons.push(button);
         }
@@ -64,7 +63,6 @@ pub fn run(input: &str)
     collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 3);
     println!("Achievable numbers count: {}", achievable_numbers.len());
 }
-
 
 fn parse_button(button_code: &str) -> FancyMicrowaveButton
 {
@@ -97,7 +95,6 @@ fn parse_button(button_code: &str) -> FancyMicrowaveButton
 
     return FancyMicrowaveButton::Append(last_char);
 }
-
 
 fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_buttons: &[FancyMicrowaveButton], button_stack: &mut Vec<FancyMicrowaveButton>, used_buttons_count: usize)
 {
