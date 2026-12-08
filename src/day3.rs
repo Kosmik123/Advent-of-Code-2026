@@ -57,16 +57,20 @@ pub fn count_squares(input: &str, include_skewed: bool)
 
         for primary_offset in 1..max_offset1 
         {
-            for secondary_offset in 0..=(height as isize)
+            for secondary_offset in 0..=primary_offset
             {
-                if is_tree( origin_x + secondary_offset, origin_y + primary_offset) && 
-                    is_tree(origin_x + primary_offset, origin_y - secondary_offset) &&
+                if is_tree(origin_x + primary_offset, origin_y - secondary_offset) &&
+                    is_tree(origin_x + secondary_offset, origin_y + primary_offset) && 
                      is_tree(origin_x + secondary_offset + primary_offset, origin_y - secondary_offset + primary_offset)
                 {
+                    println!("Tree ({origin_x}, {origin_y}, with primary={primary_offset}, secondary_offset={secondary_offset} is tree");
                     count += 1;
                 }
+                else 
+                {
+                    println!("Tree ({origin_x}, {origin_y}, with primary={primary_offset}, secondary_offset={secondary_offset} is NOT tree");
+                }
             }
-
         }
         return count;
     };
