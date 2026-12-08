@@ -14,7 +14,7 @@ fn load_input(day: u8) -> String
 fn main()
 {
     let input = load_input(3);
-    day3::count_squares(&input);
+    day3::count_squares(&input, true);
     //day1::run_test();
 
 }

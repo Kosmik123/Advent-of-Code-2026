@@ -1,6 +1,6 @@
 const TREE_SYMBOL: char = '#';
 
-pub fn count_squares(input: &str)
+pub fn count_squares(input: &str, include_skewed: bool)
 {
     let grid = input.lines().collect::<Vec<&str>>();
     let height = grid.len();
@@ -11,7 +11,7 @@ pub fn count_squares(input: &str)
         return grid[y].as_bytes()[x] == b'#';
     };
 
-    let find_squares = |origin_x: usize, origin_y: usize| 
+    let find_squares = |origin_x: usize, origin_y: usize | 
     {
         let mut count = 0;
         let max_x_offset = width - origin_x - 1;
@@ -27,18 +27,53 @@ pub fn count_squares(input: &str)
         }
         return count;
     };
-    let mut total_count = 0;
     
+    
+    let find_squares_including_skewed = |origin_x: usize, origin_y: usize| 
+    {
+        let mut count = 0;
+        let max_x_offset1 = width - origin_x - 1;
+        let max_y_offset1 = height - origin_y - 1;
+        let max_offset1 = max_x_offset1.min(max_y_offset1);
+
+        let offset2_start = -(origin_x as isize);
+        let offset2_end = origin_y as isize;
+        for primary_offset in 1..=max_offset1
+        {
+            for secondary_offset in offset2_start..offset2_end
+            {
+                if is_tree(origin_x.checked_add_signed(secondary_offset).unwrap(), origin_y + primary_offset) && 
+                    is_tree(origin_x + primary_offset, origin_y.checked_sub_signed(secondary_offset).unwrap()) &&
+                    is_tree(origin_x.checked_add_signed(secondary_offset).unwrap() + primary_offset, origin_y.checked_sub_signed(secondary_offset).unwrap() + primary_offset)
+                {
+                    count += 1;
+                }
+            }
+
+        }
+        return count;
+    };
+    
+    let mut total_count = 0;
     for row in 0..height
     {
         for col in 0..width
         {
             if is_tree(col, row) 
             {
-                total_count += find_squares(col, row);
+                if include_skewed
+                {
+                    total_count += find_squares(col, row);
+                }
+                else
+                {
+                    total_count += find_squares_including_skewed(col, row);
+                }
             }
         }
     }
 
     println!("Total tree-squares: {total_count}");
 }
+
+
