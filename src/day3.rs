@@ -1,6 +1,13 @@
-const TREE_SYMBOL: char = '#';
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Verbosity
+{
+    None,
+    Squares,
+    NotSquares,
+    Both,
+}
 
-pub fn count_squares(input: &str, include_skewed: bool)
+pub fn count_squares(input: &str, include_skewed: bool, verbose: Verbosity)
 {
     let grid = input.lines().collect::<Vec<&str>>();
     let height = grid.len();
@@ -35,12 +42,18 @@ pub fn count_squares(input: &str, include_skewed: bool)
         {
             if is_tree_u(origin_x + offset, origin_y) && is_tree_u(origin_x, origin_y + offset) && is_tree_u(origin_x + offset, origin_y + offset)
             {
-                println!("Tree ({origin_x}, {origin_y}), with offset={offset} is tree");
+                if verbose == Verbosity::Squares || verbose == Verbosity::Both
+                {
+                    println!("Tree ({origin_x}, {origin_y}), with offset={offset} is square");
+                }
                 count += 1;
             }
             else 
             {
-                println!("Tree ({origin_x}, {origin_y}), with offset={offset} is NOT tree");
+                if verbose == Verbosity::NotSquares || verbose == Verbosity::Both
+                {
+                    println!("Tree ({origin_x}, {origin_y}), with offset={offset} is NOT square");
+                }
             }
         }
         return count;
@@ -69,12 +82,15 @@ pub fn count_squares(input: &str, include_skewed: bool)
                     is_tree(origin_x + secondary_offset, origin_y + primary_offset) && 
                      is_tree(origin_x + secondary_offset + primary_offset, origin_y - secondary_offset + primary_offset)
                 {
-                    println!("Tree ({origin_x}, {origin_y}), with primary={primary_offset}, secondary={secondary_offset} is tree");
+                    if verbose == Verbosity::Squares || verbose == Verbosity::Both
+                    {
+                        println!("Tree ({origin_x}, {origin_y}), with primary={primary_offset}, secondary={secondary_offset} is square");
+                    }
                     count += 1;
                 }
-                else 
+                else if verbose == Verbosity::NotSquares || verbose == Verbosity::Both
                 {
-                    println!("Tree ({origin_x}, {origin_y}), with primary={primary_offset}, secondary={secondary_offset} is NOT tree");
+                    println!("Tree ({origin_x}, {origin_y}), with primary={primary_offset}, secondary={secondary_offset} is NOT square");
                 }
             }
         }
