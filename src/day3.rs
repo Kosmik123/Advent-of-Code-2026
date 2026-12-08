@@ -76,7 +76,7 @@ pub fn count_squares(input: &str, include_skewed: bool, verbose: Verbosity)
 
         for primary_offset in 1..max_offset1
         {
-            for secondary_offset in 0..=primary_offset
+            for secondary_offset in 0..=max_offset1
             {
                 if is_tree(origin_x + primary_offset, origin_y - secondary_offset) &&
                     is_tree(origin_x + secondary_offset, origin_y + primary_offset) && 
