@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+
+#[derive(Clone, Copy)]
 pub enum FancyMicrowaveButton
 {   
     Append(char),
@@ -89,6 +91,19 @@ fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_b
     if used_buttons_count <= 0
     {
         // evaluate buttons effect
+        let mut number = 0;
+        for b in button_stack.iter()
+        {
+            number = b.evaluate(number);
+        }
+        achievable_numbers.insert(number);
         return;
+    }
+
+    for b in available_buttons
+    {
+        button_stack.push(*b);
+        collect_achievable_numbers(achievable_numbers, available_buttons, button_stack, used_buttons_count - 1);   
+        button_stack.pop();
     }
 }
