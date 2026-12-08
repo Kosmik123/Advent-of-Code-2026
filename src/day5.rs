@@ -46,8 +46,18 @@ impl FancyMicrowaveButton
 
 pub fn run1(input: &str, verbose: bool) 
 {
+    let available_buttons = parse_available_buttons(input);
+    let mut achievable_numbers = HashSet::<u32>::new();
+    let mut buttons_stack_buffer = Vec::<FancyMicrowaveButton>::new();
+    collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 10, verbose);
+    println!("Achievable numbers count: {}", achievable_numbers.len());
+    println!("Achievable numbers sum: {}", achievable_numbers.iter().sum::<u32>());
+}
+
+fn parse_available_buttons(codes: &str) -> Vec<FancyMicrowaveButton> 
+{
     let mut available_buttons = Vec::<FancyMicrowaveButton>::new();
-    for button_code in input.split_whitespace()
+    for button_code in codes.split_whitespace()
     {
         if button_code.starts_with('[') && button_code.ends_with(']')
         {
@@ -56,13 +66,7 @@ pub fn run1(input: &str, verbose: bool)
             available_buttons.push(button);
         }
     }
-
-    let available_buttons = available_buttons;
-    let mut achievable_numbers = HashSet::<u32>::new();
-    let mut buttons_stack_buffer = Vec::<FancyMicrowaveButton>::new();
-    collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 3);
-    println!("Achievable numbers count: {}", achievable_numbers.len());
-    println!("Achievable numbers sum: {}", achievable_numbers.iter().sum::<u32>());
+    return available_buttons;
 }
 
 fn parse_button(button_code: &str) -> FancyMicrowaveButton
