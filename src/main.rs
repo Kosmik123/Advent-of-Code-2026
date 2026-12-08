@@ -1,8 +1,8 @@
 use std::fs;
-
 mod day1;
 mod day2;
 mod day3;
+mod day4;
 
 fn load_input(day: u8) -> String
 {
@@ -13,8 +13,6 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let input = load_input(3);
-    day3::count_squares(&input, true, day3::Verbosity::Squares);
-    //day1::run_test();
-
+    let input = load_input(0);
+    day4::count_all_instructions(&input);
 }
