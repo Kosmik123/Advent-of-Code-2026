@@ -62,6 +62,7 @@ pub fn run(input: &str)
     let mut buttons_stack_buffer = Vec::<FancyMicrowaveButton>::new();
     collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 3);
     println!("Achievable numbers count: {}", achievable_numbers.len());
+    println!("Achievable numbers sum: {}", achievable_numbers.iter().sum::<u32>());
 }
 
 fn parse_button(button_code: &str) -> FancyMicrowaveButton
