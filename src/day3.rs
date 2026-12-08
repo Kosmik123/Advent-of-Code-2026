@@ -8,6 +8,11 @@ pub fn count_squares(input: &str, include_skewed: bool)
     
     let is_tree = |x: usize, y: usize|
     {
+        if x >= width || y >= height 
+        {
+            return false;
+        }
+
         return grid[y].as_bytes()[x] == b'#';
     };
 
@@ -44,7 +49,7 @@ pub fn count_squares(input: &str, include_skewed: bool)
             {
                 if is_tree(origin_x.checked_add_signed(secondary_offset).unwrap(), origin_y + primary_offset) && 
                     is_tree(origin_x + primary_offset, origin_y.checked_sub_signed(secondary_offset).unwrap()) &&
-                    is_tree(origin_x.checked_add_signed(secondary_offset).unwrap() + primary_offset, origin_y.checked_sub_signed(secondary_offset).unwrap() + primary_offset)
+                     is_tree(origin_x.checked_add_signed(secondary_offset).unwrap() + primary_offset, origin_y.checked_sub_signed(secondary_offset).unwrap() + primary_offset)
                 {
                     count += 1;
                 }
@@ -56,7 +61,7 @@ pub fn count_squares(input: &str, include_skewed: bool)
     
     let mut total_count = 0;
 
-    let find_squares: &dyn Fn(usize, usize) -> usize =  if include_skewed {&find_squares_including_skewed} else {&find_squares_grid_aligned};
+    let find_squares: &dyn Fn(usize, usize) -> usize = if include_skewed {&find_squares_including_skewed} else {&find_squares_grid_aligned};
     for row in 0..height
     {
         for col in 0..width
@@ -68,7 +73,7 @@ pub fn count_squares(input: &str, include_skewed: bool)
         }
     }
 
-    println!("Total tree-squares: {total_count}");
+    println!("Total tree-squares {}: {total_count}", if include_skewed {"including skewed"} else {"grid-aligned"});
 }
 
 
