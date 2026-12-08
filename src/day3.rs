@@ -56,21 +56,14 @@ pub fn count_squares(input: &str, include_skewed: bool)
     
     let mut total_count = 0;
 
-    
+    let find_squares: &dyn Fn(usize, usize) -> usize =  if include_skewed {&find_squares_including_skewed} else {&find_squares_grid_aligned};
     for row in 0..height
     {
         for col in 0..width
         {
             if is_tree(col, row) 
             {
-                if include_skewed
-                {
-                    total_count += find_squares_grid_aligned(col, row);
-                }
-                else
-                {
-                    total_count += find_squares_including_skewed(col, row);
-                }
+                total_count += find_squares(col, row);
             }
         }
     }
