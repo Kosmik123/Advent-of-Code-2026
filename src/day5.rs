@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-
+use std::fmt;
 
 #[derive(Clone, Copy)]
 pub enum FancyMicrowaveButton
@@ -12,6 +12,21 @@ pub enum FancyMicrowaveButton
     Backspace,
 }
 
+impl fmt::Display for FancyMicrowaveButton 
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result 
+    {
+        match self 
+        {
+            FancyMicrowaveButton::Append(a) => write!(f, "Append {}", a),
+            FancyMicrowaveButton::Multiply(m) => write!(f, "Mutliply {}", m),
+            FancyMicrowaveButton::Divide(q) => write!(f, "Divide {}", q),
+            FancyMicrowaveButton::Replace { find, replace } =>write!(f, "Replace {} with {}", find, replace),
+            FancyMicrowaveButton::Octal => write!(f, "Octal"),
+            FancyMicrowaveButton::Backspace => write!(f, "Backspace"),
+        }
+    }
+}
 
 impl FancyMicrowaveButton 
 {
