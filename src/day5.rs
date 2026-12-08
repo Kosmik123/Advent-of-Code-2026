@@ -32,7 +32,7 @@ impl FancyMicrowaveButton
 {
     pub fn evaluate(&self, num: u32) -> u32
     {
-        match self 
+        return match self 
         {
             FancyMicrowaveButton::Append(a) => num * 10 + a.to_digit(10).unwrap() ,
             FancyMicrowaveButton::Multiply(f) => num * f.to_digit(10).unwrap() ,
@@ -41,10 +41,8 @@ impl FancyMicrowaveButton
             FancyMicrowaveButton::Octal => format!("{num:o}").parse::<u32>().unwrap(),
             FancyMicrowaveButton::Backspace => num / 10,
         };
-        return num;
     }
 }
-
 
 pub fn run(input: &str) 
 {
@@ -109,8 +107,10 @@ fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_b
         let mut number = 0;
         for b in button_stack.iter()
         {
+            print!("{b}, ");
             number = b.evaluate(number);
         }
+        println!("=> {number}");
         achievable_numbers.insert(number);
         return;
     }
