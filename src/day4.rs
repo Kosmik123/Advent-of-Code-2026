@@ -35,7 +35,7 @@ fn get_distinct_characters_count(text: &str) -> usize
             char_set.insert(c);
         }
     }
-    return char_set.len();
+    return char_set.len().max(1);
 }
 
 fn try_create_sequence(barcode: &str, seq_len: usize) -> bool
@@ -62,7 +62,8 @@ fn try_determine_coding_color(barcode: &str, position: usize, modulo: usize) -> 
         {
             character = current;
         }
-        else if current != character  
+        
+        if current != '?' && character != '?' && current != character
         {
             return false;
         }
