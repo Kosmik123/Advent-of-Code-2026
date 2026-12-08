@@ -106,7 +106,12 @@ fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_b
         for b in button_stack.iter()
         {
             print!("{b}, ");
-            number = b.evaluate(number);
+            let new_number = b.evaluate(number);
+            if new_number <= 9999
+            {
+                number = new_number;
+            }
+
         }
         println!("=> {number}");
         achievable_numbers.insert(number);
