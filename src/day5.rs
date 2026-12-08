@@ -44,7 +44,7 @@ impl FancyMicrowaveButton
     }
 }
 
-pub fn run(input: &str) 
+pub fn run1(input: &str, verbose: bool) 
 {
     let mut available_buttons = Vec::<FancyMicrowaveButton>::new();
     for button_code in input.split_whitespace()
@@ -97,7 +97,7 @@ fn parse_button(button_code: &str) -> FancyMicrowaveButton
     return FancyMicrowaveButton::Append(last_char);
 }
 
-fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_buttons: &[FancyMicrowaveButton], button_stack: &mut Vec<FancyMicrowaveButton>, used_buttons_count: usize)
+fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_buttons: &[FancyMicrowaveButton], button_stack: &mut Vec<FancyMicrowaveButton>, used_buttons_count: usize, verbose: bool)
 {
     if used_buttons_count <= 0
     {
@@ -105,15 +105,20 @@ fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_b
         let mut number = 0;
         for b in button_stack.iter()
         {
-            print!("{b}, ");
+            if verbose
+            {
+                print!("{b}, ");
+            }   
             let new_number = b.evaluate(number);
             if new_number <= 9999
             {
                 number = new_number;
             }
-
         }
-        println!("=> {number}");
+        if verbose
+        {
+            println!("=> {number}");
+        }
         achievable_numbers.insert(number);
         return;
     }
@@ -121,7 +126,7 @@ fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_b
     for b in available_buttons
     {
         button_stack.push(*b);
-        collect_achievable_numbers(achievable_numbers, available_buttons, button_stack, used_buttons_count - 1);   
+        collect_achievable_numbers(achievable_numbers, available_buttons, button_stack, used_buttons_count - 1, verbose);   
         button_stack.pop();
     }
 }
