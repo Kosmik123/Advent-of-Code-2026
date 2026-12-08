@@ -23,7 +23,14 @@ pub fn run(input: &str)
             available_buttons.push(button);
         }
     }
+
+    let available_buttons = available_buttons;
+    let mut achievable_numbers = HashSet::<u32>::new();
+    let mut buttons_stack_buffer = Vec::<FancyMicrowaveButton>::new();
+    collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 3);
+    println!("Achievable numbers count: {}", achievable_numbers.len());
 }
+
 
 fn parse_button(button_code: &str) -> FancyMicrowaveButton
 {
@@ -55,4 +62,14 @@ fn parse_button(button_code: &str) -> FancyMicrowaveButton
     }    
 
     return FancyMicrowaveButton::Append(last_char);
+}
+
+
+fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_buttons: &[FancyMicrowaveButton], button_stack: &mut Vec<FancyMicrowaveButton>, used_buttons_count: usize)
+{
+    if used_buttons_count <= 0
+    {
+        // evaluate buttons effect
+        return;
+    }
 }
