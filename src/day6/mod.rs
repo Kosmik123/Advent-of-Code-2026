@@ -15,4 +15,6 @@ pub fn run(input: &str)
         }
     }
     lamps.print();
+
+    lamps.to_grid();
 }
