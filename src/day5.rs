@@ -1,7 +1,7 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fmt;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Hash, PartialEq, Eq)]
 pub enum FancyMicrowaveButton
 {   
     Append(char),
@@ -49,7 +49,7 @@ pub fn run1(input: &str, verbose: bool)
     let available_buttons = parse_available_buttons(input);
     let mut achievable_numbers = HashSet::<u32>::new();
     let mut buttons_stack_buffer = Vec::<FancyMicrowaveButton>::new();
-    collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 10, verbose);
+    collect_achievable_numbers(&mut achievable_numbers, &available_buttons, &mut buttons_stack_buffer, 3, verbose);
     println!("Achievable numbers count: {}", achievable_numbers.len());
     println!("Achievable numbers sum: {}", achievable_numbers.iter().sum::<u32>());
 }
@@ -132,5 +132,55 @@ fn collect_achievable_numbers(achievable_numbers: &mut HashSet<u32>, available_b
         button_stack.push(*b);
         collect_achievable_numbers(achievable_numbers, available_buttons, button_stack, used_buttons_count - 1, verbose);   
         button_stack.pop();
+    }
+}
+
+
+fn guarded_evaluate(num: u32, button: &FancyMicrowaveButton) -> u32
+{
+    let new_number = button.evaluate(num);
+    return if new_number <= 9999 {new_number} else {num};
+}
+
+
+pub fn run2(input: &str)
+{
+    let available_buttons = parse_available_buttons(input);
+
+    let mut graph = HashMap::<u32, Vec::<(FancyMicrowaveButton, u32)>>::new(); 
+    let mut open = Vec::<u32>::new();
+    let mut visited = HashSet::<u32>::new();
+
+    add_to_open_set(&mut visited, &mut open, 0);
+    while open.len() > 0
+    {
+        let source_number = open.pop().unwrap();
+        if graph.contains_key(&source_number)
+        {
+            continue;
+        } 
+
+        // evaluate 
+        let mut transitions = Vec::<(FancyMicrowaveButton, u32)>::new();
+        for button in &available_buttons
+        {
+            let result = guarded_evaluate(source_number, button);
+            add_to_open_set(&mut visited, &mut open, result);
+            transitions.push((*button, result));
+        }
+        println!("{source_number} is achievable");
+        graph.insert(source_number, transitions);
+    }
+
+    println!("Achievable numbers count: {}", graph.len());
+    println!("Achievable numbers sum: {}", graph.keys().sum::<u32>());
+
+
+    fn add_to_open_set(visited: &mut HashSet<u32>, open: &mut Vec<u32>, element: u32)
+    {
+        if visited.insert(element)
+        {
+            open.push(element);
+        }
     }
 }
