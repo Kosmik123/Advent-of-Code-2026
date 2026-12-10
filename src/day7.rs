@@ -107,6 +107,7 @@ pub fn get_position(location_name: &str, location_info_dict: &HashMap<String, Re
             LocationDetails::ExactPosition => {}
         }
     }
-
-    return position.unwrap();
+    
+    let updated_info = location_info_dict.get(location_name).unwrap().borrow();
+    return updated_info.position.unwrap();
 }
