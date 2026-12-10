@@ -14,7 +14,16 @@ enum LocationDetails
     Shift {point: String, x: i32, y: i32}
 }
 
-pub fn search( searched_item: &str, instructions: &str)
+pub fn search(searched_item: &str, instructions: &str)
+{
+    let location_info_dict = parse_instructions(instructions);
+    
+    let mut positions = HashMap::<String, (i32,i32)>::new();
+    let (shovel_x, shovel_y) = get_position(searched_item, &location_info_dict, &mut positions);
+    println!("{} is at: {},{}.", searched_item, shovel_x, shovel_y);
+}
+
+fn parse_instructions(instructions: &str) -> HashMap<String, LocationInfo>
 {
     let mut location_info_dict = HashMap::<String, LocationInfo>::new();
     for line in instructions.lines()
@@ -22,11 +31,7 @@ pub fn search( searched_item: &str, instructions: &str)
         let info = parse_line(line).unwrap();
         location_info_dict.insert(info.name.clone(), info);
     }
-    let location_info_dict = location_info_dict;
-    
-    let mut positions = HashMap::<String, (i32,i32)>::new();
-    let (shovel_x, shovel_y) = get_position(searched_item, &location_info_dict, &mut positions);
-    println!("{} is at: {},{}.", searched_item, shovel_x, shovel_y);
+    return location_info_dict;
 }
 
 fn parse_line(line: &str) -> Option<LocationInfo>
