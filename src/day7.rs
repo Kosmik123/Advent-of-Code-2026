@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-
+use std::cell::RefCell;
 
 struct LocationInfo
 {
@@ -8,37 +8,7 @@ struct LocationInfo
     position: Option<(i32, i32)>,
 }
 
-impl LocationInfo
-{
-    pub fn get_position(&mut self) -> (i32, i32)
-    {
-        let pos = self.position;
-        if pos == None
-        {
-            self.evaluate();
-        }
-
-        return pos.unwrap();
-    }
-
-    fn evaluate(&mut self)
-    {   
-        match self.details
-        {
-            LocationDetails::Between { ref point1, ref point2 } =>
-            {
-                
-            },
-            LocationDetails::Shift { ref point, x, y } => 
-            {
-
-            },
-            LocationDetails::ExactPosition => {}
-        }
-    }
-}
-
-
+#[derive(Clone)] 
 enum LocationDetails
 {
     ExactPosition,
@@ -49,17 +19,14 @@ enum LocationDetails
 
 pub fn run(input: &str)
 {
-    let mut location_info_dict = HashMap::<String, LocationInfo>::new();
+    let mut location_info_dict = HashMap::<String, RefCell<LocationInfo>>::new();
     for line in input.lines()
     {
         let info = parse_line(line).unwrap();
-        location_info_dict.insert(info.name.clone(), info);
+        location_info_dict.insert(info.name.clone(), RefCell::new(info));
     }
 
-    let (shovel_x, shovel_y) = location_info_dict
-        .get_mut("SHOVEL").unwrap()
-        .get_position();
-
+    let (shovel_x, shovel_y) = get_position("SHOVEL", &mut location_info_dict);
     println!("Shovel is at: {},{}.", shovel_x, shovel_y);
 }
 
@@ -107,4 +74,39 @@ fn parse_coords(text: &str) -> (i32, i32)
     let x = x.trim().parse::<i32>().unwrap();
     let y = y.trim().parse::<i32>().unwrap();
     return (x, y);
+}
+
+pub fn get_position(location_name: &str, location_info_dict: &HashMap<String, RefCell<LocationInfo>>) -> (i32, i32)
+{
+    //let info = location_info_dict.get(location_name).unwrap();
+    let (position, details) = {
+        let loc_info = location_info_dict.get(location_name).unwrap().borrow();
+        (loc_info.position, &loc_info.details.clone())
+    };
+
+    if position == None
+    {
+        match details
+        {
+            LocationDetails::Between { point1, point2 } =>
+            {
+                let (p1x, p1y) = get_position(point1, location_info_dict);
+                let (p2x, p2y) = get_position(point2, location_info_dict);
+
+                let mut mutable_info = location_info_dict.get(location_name).unwrap().borrow_mut();
+                mutable_info.position = Some(((p1x + p2x) / 2, (p1y + p2y) / 2));
+
+            },
+            LocationDetails::Shift { point, x, y } => 
+            {
+                let (p_x, p_y) = get_position(point, location_info_dict);
+
+                let mut mutable_info = location_info_dict.get(location_name).unwrap().borrow_mut();
+                mutable_info.position = Some((p_x + x, p_y + y));
+            },
+            LocationDetails::ExactPosition => {}
+        }
+    }
+
+    return position.unwrap();
 }
