@@ -6,6 +6,7 @@ mod day3;
 mod day4;
 mod day5;
 mod day7;
+mod day8;
 
 fn load_input(day: u8) -> String
 {
@@ -16,7 +17,6 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let input = load_input(7);
-    //day5::run1(&input, false);
-    day7::run(&input);
+    let input = load_input(0);
+    day8::run(&input);
 }
