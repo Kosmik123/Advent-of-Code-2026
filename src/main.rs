@@ -18,5 +18,5 @@ fn main()
 {
     let input = load_input(7);
     //day5::run1(&input, false);
-    day7::run(&input);
+    day7::search("SHOVEL", &input);
 }
