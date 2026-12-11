@@ -35,10 +35,9 @@ pub fn test_termials()
 {
     for i in 1..1000
     {
-        println!("{}: {}", i, inverse_termial(i));
+        println!("{}: {}", i, calculate_recent_sequence_length(i));
     }
 }
-
 
 fn step_generation(seed: &mut String, step: usize, initial_seed: &str)
 {
@@ -48,6 +47,11 @@ fn step_generation(seed: &mut String, step: usize, initial_seed: &str)
         let c = char::from_digit(initial_seed.find(c).unwrap() as u32, 10).unwrap();
         seed.push(c);
     }
+}
+
+fn calculate_recent_sequence_length(index: usize)-> usize
+{
+    return inverse_termial(index - 1) + 1;
 }
 
 fn inverse_termial(termial: usize) -> usize
