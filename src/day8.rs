@@ -1,5 +1,3 @@
-use std::ptr::read_unaligned;
-
 
 pub fn run(input: &str, offset: usize)
 {
@@ -8,27 +6,15 @@ pub fn run(input: &str, offset: usize)
     let (_, start) = lines[1].split_once(':').unwrap();
     let (_, length) = lines[2].split_once(':').unwrap();
 
-    let initial_seed = seed.trim().to_string();
+    let seed = seed.trim();
     let start = start.trim().parse::<usize>().unwrap() - 1 + offset;
     let length = length.trim().parse::<usize>().unwrap();
-    let password_end = start + length;
 
-    let seed = &mut initial_seed.to_string();
-    let mut step = 1;
-    while seed.len() < password_end 
+    let password = &mut String::new(); 
+    for i in (start)..(start+length)
     {
-        step_generation(seed, step, &initial_seed);
-
-        println!("Step: {}, len: {}", step, seed.len());
-        step += 1;
-    }
-
-    let password = &seed[start..password_end];
-    
-    for (i, c) in password.char_indices()
-    {
-        let (index, _) = i.overflowing_sub(initial_seed.len());
-        println!("{} ({}): {}", i, index, c);
+        let ch = get_nth_character(&seed, i);
+        password.push(ch);
     }
     println!("{password}");
 }
@@ -67,7 +53,6 @@ pub fn inverse_termial(termial: usize) -> usize
     let n = (sqrt - 1.0) / 2.0;
     return n as usize;
 }
-
 
 pub fn get_nth_character(seed: &str, index: usize) -> char
 {   
