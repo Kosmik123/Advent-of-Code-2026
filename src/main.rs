@@ -24,10 +24,10 @@ fn main()
     let offset: usize = 100000000000000;
 
     let seed_len = 5;
-    let index_after_initial_seed_len = 6;
-    let real_index = index_after_initial_seed_len + seed_len;
-    let seq_len = day8::calculate_recent_sequence_length(index_after_initial_seed_len + 1);
-    let seq_lower = day8::termial(seq_len - 1) +seed_len;
+    let index_after_seed_len = 6;
+    let real_index = index_after_seed_len + seed_len;
+    let seq_len = day8::calculate_recent_sequence_length(index_after_seed_len);
+    let seq_lower = day8::termial(seq_len - 1) + seed_len;
     let seq_higher = day8::termial(seq_len) - 1 + seed_len;
 
     println!("Bazowy seed ma długość {seed_len}");
@@ -41,9 +41,16 @@ fn main()
     println!("Więc pobiera on wartość z pozycji {}", seq_len - 1 + index_in_seq);  
 
 
+    println!();
+    println!("TEST");
 
+    let seed = "01234";
+    for i in 0..100
+    {
+        let c= day8::get_nth_character(seed, i);
+        println!("{}: {}", i, c);
+    }
 
-    
     //println!("{}", day8::termial(14142135));
     //println!("{}", day8::termial(14142136));
 }
