@@ -225,7 +225,6 @@ pub fn run(input: &str)
     let width = mainboard.width();
     let height = mainboard.height();
 
-
     let mut next_state = mainboard.clone();
     for i in 0..100
     {
@@ -245,18 +244,32 @@ pub fn run(input: &str)
                 {
                     println!("{}, {} could be {}", x, y, candidate.to_char());
                     next_state.set_trace(x, y, candidate);
-                
-                
                 }
             }
         }
         println!("{}: \n{}",i,  next_state.to_string());
     }
-
+    
     println!("Before \n{}", mainboard.to_string());
     println!();
     println!("After \n{}", next_state.to_string());
-
+    
+    
+    println!();
+    let mut total_duration = 0;
+    for y in 0..height
+    {
+        for x in 0..width
+        {
+            let trace = next_state.get_trace(x, y);
+            if trace != TraceType::Unknown
+            {
+                let print_time = calculate_print_time(x, y, trace); 
+                total_duration += print_time;
+            }
+        }
+    }
+    println!("Total duration {total_duration}");
 }
 
 fn decide_trace(x: isize, y: isize, mainboard: &Mainboard) -> TraceType
@@ -316,4 +329,25 @@ fn decide_trace(x: isize, y: isize, mainboard: &Mainboard) -> TraceType
 
     return TraceType::Unknown;
 
+}
+
+fn calculate_print_time(x: isize, y: isize, trace: TraceType) -> u32
+{
+    let base = base_print_time(trace) as u32;
+    let position_factor = (1 + y + x * 1000) as u32;
+    return base * position_factor;
+}
+
+fn base_print_time(trace: TraceType) -> u8
+{
+    match trace 
+    {
+        TraceType::Vertical => 2,
+        TraceType::Horizontal => 3,
+        TraceType::DownRight => 5,
+        TraceType::DownLeft => 7,
+        TraceType::UpRight=> 11,
+        TraceType::UpLeft => 13,
+        _ => 0,    
+    }
 }
