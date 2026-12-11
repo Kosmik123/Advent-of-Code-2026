@@ -23,13 +23,25 @@ fn main()
     
     let offset: usize = 100000000000000;
 
+    let seed_len = 5;
+    let index_after_initial_seed_len = 6;
+    let real_index = index_after_initial_seed_len + seed_len;
+    let seq_len = day8::calculate_recent_sequence_length(index_after_initial_seed_len + 1);
+    let seq_lower = day8::termial(seq_len - 1) +seed_len;
+    let seq_higher = day8::termial(seq_len) - 1 + seed_len;
 
-    let number_index = 4;
-    let seq_len = day8::calculate_recent_sequence_length(number_index + 1);
-    let seq_lower = day8::termial(seq_len - 1);
-    let seq_higher = day8::termial(seq_len) - 1;
+    println!("Bazowy seed ma długość {seed_len}");
     println!("Index {} został dodany w sekwencji o długości {}, od {} do {}",
-        number_index, seq_len, seq_lower, seq_higher);
+        real_index, seq_len, seq_lower, seq_higher);
+    println!("Sekwencja ta pobiera wartości z pozycji od {} do {}",
+        seq_len - 1, 2*(seq_len-1));
+
+    let index_in_seq = seq_higher - real_index;
+    println!("Zatem element {} jest na pozycji {} w sekwencji.", real_index, index_in_seq);
+    println!("Więc pobiera on wartość z pozycji {}", seq_len - 1 + index_in_seq);  
+
+
+
 
     
     //println!("{}", day8::termial(14142135));
