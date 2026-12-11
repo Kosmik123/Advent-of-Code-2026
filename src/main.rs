@@ -18,11 +18,20 @@ fn load_input(day: u8) -> String
 fn main()
 {
     let input = load_input(0);
-    let offset: usize = 100000000000000;
     //day8::run(&input, 0);
-    day8::test_termials();
+    //day8::test_termials();
+    
+    let offset: usize = 100000000000000;
 
 
-    println!("{}", day8::termial(14142135));
-    println!("{}", day8::termial(14142136));
+    let number_index = 4;
+    let seq_len = day8::calculate_recent_sequence_length(number_index + 1);
+    let seq_lower = day8::termial(seq_len - 1);
+    let seq_higher = day8::termial(seq_len) - 1;
+    println!("Index {} został dodany w sekwencji o długości {}, od {} do {}",
+        number_index, seq_len, seq_lower, seq_higher);
+
+    
+    //println!("{}", day8::termial(14142135));
+    //println!("{}", day8::termial(14142136));
 }
