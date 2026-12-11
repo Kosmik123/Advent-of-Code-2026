@@ -54,6 +54,11 @@ fn calculate_recent_sequence_length(index: usize)-> usize
     return inverse_termial(index - 1) + 1;
 }
 
+pub fn termial(n: usize) -> usize
+{
+    return n * (n + 1) / 2;
+}
+
 fn inverse_termial(termial: usize) -> usize
 {
     let sqrt = f64::sqrt(8.0 * (termial as f64) + 1.0);

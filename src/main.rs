@@ -21,4 +21,8 @@ fn main()
     let offset: usize = 100000000000000;
     //day8::run(&input, 0);
     day8::test_termials();
+
+
+    println!("{}", day8::termial(14142135));
+    println!("{}", day8::termial(14142136));
 }
