@@ -331,10 +331,10 @@ fn decide_trace(x: isize, y: isize, mainboard: &Mainboard) -> TraceType
 
 }
 
-fn calculate_print_time(x: isize, y: isize, trace: TraceType) -> u32
+fn calculate_print_time(x: isize, y: isize, trace: TraceType) -> u64
 {
-    let base = base_print_time(trace) as u32;
-    let position_factor = (1 + y + x * 1000) as u32;
+    let base = base_print_time(trace) as u64;
+    let position_factor = (1 + y + x * 1000) as u64;
     return base * position_factor;
 }
 

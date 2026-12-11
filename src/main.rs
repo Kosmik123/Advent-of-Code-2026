@@ -18,6 +18,6 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let input = load_input(0);
+    let input = load_input(9);
     day9::run(&input);
 }
