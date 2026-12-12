@@ -8,6 +8,9 @@ mod day5;
 mod day7;
 mod day8;
 
+
+mod day10;
+
 fn load_input(day: u8) -> String
 {
     let content = fs::read_to_string(format!("input/day{day}.txt"))
