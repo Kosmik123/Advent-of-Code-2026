@@ -10,7 +10,8 @@ mod day8;
 
 fn load_input(day: u8) -> String
 {
-    let content = fs::read_to_string(format!("input/day{day}.txt")).expect("Failed to read file!");
+    let content = fs::read_to_string(format!("input/day{day}.txt"))
+        .expect("Failed to read file!");
     return content;
 }
 
