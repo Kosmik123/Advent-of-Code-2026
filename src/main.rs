@@ -8,7 +8,6 @@ mod day5;
 mod day7;
 mod day8;
 
-
 mod day10;
 
 fn load_input(day: u8) -> String
@@ -21,7 +20,6 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let input = load_input(8);
-    let offset: usize = 100000000000000;
-    day8::run(&input, offset);
+    let input = load_input(10);
+    day10::run(&input);
 }
