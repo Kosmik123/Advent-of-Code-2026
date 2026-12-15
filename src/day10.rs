@@ -1,6 +1,4 @@
 
-use std::{fmt::Pointer, panic::resume_unwind};
-
 use pathfinding::prelude::astar;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -61,7 +59,6 @@ fn parse_robot_maps(input: &str) -> Vec<RobotMap>
 
     return maps;
 }
-
 
 struct RobotMap
 {
@@ -177,6 +174,7 @@ fn solve_map_for_single_robots(robot_map: &RobotMap) -> usize
             total += path.unwrap().0.len() - 1;
         }
     }
+
     return total;
 }
 
@@ -196,8 +194,7 @@ fn get_neighbours_single(robot_map: &RobotMap, x: isize, y: isize) -> impl Itera
 
 fn manhattan_distance(lhs: &Pos, rhs: &Pos) -> usize
 {
-    let dist =((lhs.x - rhs.x).abs() + (lhs.y - rhs.y).abs()) as usize;
-    return dist;
+    return ((lhs.x - rhs.x).abs() + (lhs.y - rhs.y).abs()) as usize;
 }
 
 fn solve_map_for_multi_robots(robot_map: &RobotMap) -> usize
@@ -245,10 +242,11 @@ fn solve_map_for_multi_robots(robot_map: &RobotMap) -> usize
         &start, 
         successors, 
         heuristic, 
-        success);
+        success
+    );
 
     
-    if path.is_none() == false
+    if path.is_some()
     {
         println!("Path {:?}", path);
         total += path.unwrap().0.len() - 1;

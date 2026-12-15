@@ -20,7 +20,8 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let input = load_input(10);
     let instr_mult = day10::run(&input);
-    assert_eq!(instr_mult, 39055785984);
+    let day = 10;
+    let input = load_input(day);
+    assert!(day != 10 || instr_mult == 39055785984);
 }
