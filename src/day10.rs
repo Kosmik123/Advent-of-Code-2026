@@ -10,15 +10,9 @@ struct Pos
     y: isize
 }
 
-pub fn run(input: &str)
+pub fn run(input: &str) -> usize
 {
-    let newline = detect_newline_style(input).expect("No newlines!");
-    let mut maps = Vec::<RobotMap>::new(); 
-    for section in input.split(&newline)
-    {
-        let map = parse_section(section);
-        maps.push(map);
-    }
+    let maps = parse_robot_maps(input);
     
     let mut total = 1;
     for map in maps
@@ -28,6 +22,7 @@ pub fn run(input: &str)
         total *= instr_count;
     }
     println!("Product: {}", total);
+    return total;
 }
 
 fn detect_newline_style(text: &str) -> Option<String>
@@ -43,6 +38,30 @@ fn detect_newline_style(text: &str) -> Option<String>
 
     return None;
 }
+
+fn parse_robot_maps(input: &str) -> Vec<RobotMap>
+{
+    let mut maps = Vec::<RobotMap>::new(); 
+    
+    let newline = detect_newline_style(input);
+    if newline.is_some()
+    {
+        let newline = newline.unwrap();
+        for section in input.split(&newline)
+        {
+            let map = parse_section(section);
+            maps.push(map);
+        }
+    }
+    else
+    {
+        let map = parse_section(input); 
+        maps.push(map);
+    }
+
+    return maps;
+}
+
 
 struct RobotMap
 {
