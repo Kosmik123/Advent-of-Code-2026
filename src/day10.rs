@@ -225,6 +225,7 @@ fn solve_map_for_multi_robots(robot_map: &RobotMap) -> usize
 
     let heuristic = |positions: &Vec<Pos>|
     {
+        return 1000;
         let mut dist = 0;
         for i in 0..len
         {
