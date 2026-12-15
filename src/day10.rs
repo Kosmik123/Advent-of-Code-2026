@@ -2,7 +2,11 @@
 use pathfinding::prelude::astar;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-struct Pos(isize, isize);
+struct Pos
+{
+    x: isize,
+    y: isize
+}
 
 pub fn run(input: &str)
 {
@@ -17,7 +21,7 @@ pub fn run(input: &str)
     let mut total = 1;
     for map in maps
     {
-        let instr_count = solve_map(&map);
+        let instr_count = solve_map_for_single_robots(&map);
         println!("{}", instr_count);
         total *= instr_count;
     }
@@ -78,7 +82,6 @@ impl RobotMap
         }
 
         let can_pass_ = row[x];
-        println!("{x}, {y}, is passable: {can_pass_}");
         return can_pass_;
     }
 }
@@ -99,11 +102,11 @@ fn parse_section(section: &str) -> RobotMap
             map_line.push(ch != '#');
             if ch == '@'
             {
-                starts.push(Pos(x, y));
+                starts.push(Pos{x, y});
             }
             else if ch == 'S'
             {
-                finishes.push(Pos(x, y));
+                finishes.push(Pos{x, y});
             }
         }
         map.push(map_line);
@@ -111,7 +114,7 @@ fn parse_section(section: &str) -> RobotMap
     return RobotMap { passable: map, starts, finishes };
 }
 
-fn solve_map(robot_map: &RobotMap) -> usize
+fn solve_map_for_single_robots(robot_map: &RobotMap) -> usize
 {
     let mut total= 0;
     let len = robot_map.starts.len().min(robot_map.finishes.len());
@@ -122,19 +125,18 @@ fn solve_map(robot_map: &RobotMap) -> usize
 
         let heuristic = |pos: &Pos|
         {
-            let dist =((pos.0 - finish.0).abs() + (pos.1 - finish.1).abs()) as usize;
-            println!("Dist between ({}, {}) and ({},{}) is {}", pos.0, pos.1, finish.0, finish.1, dist);
+            let dist =((pos.x - finish.x).abs() + (pos.y - finish.y).abs()) as usize;
             return dist;
         };
 
         let get_neighbours = |pos: &Pos| 
         {
-            return get_neighbours(robot_map, pos.0, pos.1);
+            return get_neighbours_single(robot_map, pos.x, pos.y);
         };
         
         let success = |pos: &Pos| 
         {
-            return pos.0 == finish.0 && pos.1 == finish.1;
+            return pos == finish;
         };
 
         let path = astar(
@@ -152,16 +154,16 @@ fn solve_map(robot_map: &RobotMap) -> usize
     return total;
 }
 
-fn get_neighbours(robot_map: &RobotMap, x: isize, y: isize) -> impl Iterator<Item = (Pos, usize)>
+fn get_neighbours_single(robot_map: &RobotMap, x: isize, y: isize) -> impl Iterator<Item = (Pos, usize)>
 {
     let array = [
-        (robot_map.can_pass(x - 1, y)).then(|| Pos(x - 1, y)),
-        (robot_map.can_pass(x + 1, y)).then(|| Pos(x + 1, y)),
-        (robot_map.can_pass(x, y - 1)).then(|| Pos(x, y - 1)),
-        (robot_map.can_pass(x, y + 1)).then(|| Pos(x, y + 1)),
+        (robot_map.can_pass(x - 1, y)).then(|| Pos{x: x - 1, y: y}),
+        (robot_map.can_pass(x + 1, y)).then(|| Pos{x: x + 1, y: y}),
+        (robot_map.can_pass(x, y - 1)).then(|| Pos{x: x, y: y - 1}),
+        (robot_map.can_pass(x, y + 1)).then(|| Pos{x: x, y: y + 1}),
     ];
     let iter = array.into_iter();
     let flat = iter.flatten();
-    println!("({}, {}) has {} neighbours", x, y, flat.clone().count());
+    //println!("({}, {}) has {} neighbours", x, y, flat.clone().count());
     return flat.map(|p| (p, 1));
 }
