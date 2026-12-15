@@ -8,14 +8,14 @@ struct Pos
     y: isize
 }
 
-pub fn run(input: &str) -> usize
+pub fn run(input: &str, multi: bool) -> usize
 {
     let maps = parse_robot_maps(input);
     
     let mut total = 1;
     for map in maps
     {
-        let instr_count = solve_map_for_single_robots(&map);
+        let instr_count = if multi {solve_map_for_multi_robots(&map)} else{solve_map_for_single_robots(&map)};
         println!("{}", instr_count);
         total *= instr_count;
     }

@@ -17,11 +17,10 @@ fn load_input(day: u8) -> String
     return content;
 }
 
-
 fn main()
 {
-    let instr_mult = day10::run(&input);
     let day = 10;
     let input = load_input(day);
+    let instr_mult = day10::run(&input, true);
     assert!(day != 10 || instr_mult == 39055785984);
 }
