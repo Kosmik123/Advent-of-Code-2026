@@ -1,4 +1,6 @@
 
+use std::{fmt::Pointer, panic::resume_unwind};
+
 use pathfinding::prelude::astar;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -56,11 +58,6 @@ impl RobotMap
         return self.passable.len();
     }    
 
-    pub fn width(&self) -> usize
-    {
-        return self.passable[0].len();
-    }    
-
     pub fn can_pass(&self, x: isize, y: isize) -> bool
     {
         if x < 0 || y < 0
@@ -84,6 +81,17 @@ impl RobotMap
         let can_pass_ = row[x];
         return can_pass_;
     }
+
+    pub fn move_on_map(&self, pos: &Pos, move_amount: &Pos) -> Pos
+    {
+        let target = Pos {
+            x: pos.x + move_amount.x,
+            y: pos.y + move_amount.y
+        };
+
+        return if self.can_pass(target.x, target.y) {target} else {*pos};        
+    } 
+
 }
 
 
@@ -125,11 +133,10 @@ fn solve_map_for_single_robots(robot_map: &RobotMap) -> usize
 
         let heuristic = |pos: &Pos|
         {
-            let dist =((pos.x - finish.x).abs() + (pos.y - finish.y).abs()) as usize;
-            return dist;
+            return manhattan_distance(pos, finish);
         };
 
-        let get_neighbours = |pos: &Pos| 
+        let successors = |pos: &Pos| 
         {
             return get_neighbours_single(robot_map, pos.x, pos.y);
         };
@@ -141,7 +148,7 @@ fn solve_map_for_single_robots(robot_map: &RobotMap) -> usize
 
         let path = astar(
             start,
-            get_neighbours,
+            successors,
             heuristic,
             success);
 
@@ -166,4 +173,79 @@ fn get_neighbours_single(robot_map: &RobotMap, x: isize, y: isize) -> impl Itera
     let flat = iter.flatten();
     //println!("({}, {}) has {} neighbours", x, y, flat.clone().count());
     return flat.map(|p| (p, 1));
+}
+
+fn manhattan_distance(lhs: &Pos, rhs: &Pos) -> usize
+{
+    let dist =((lhs.x - rhs.x).abs() + (lhs.y - rhs.y).abs()) as usize;
+    return dist;
+}
+
+fn solve_map_for_multi_robots(robot_map: &RobotMap) -> usize
+{
+    let mut total = 0;
+    let len = robot_map.starts.len().min(robot_map.finishes.len());
+
+    let start = robot_map.starts.clone(); 
+    let finish = robot_map.finishes.clone();
+
+    let successors = |positions: &Vec<Pos>|
+    {
+        let mut result = Vec::<(Vec<Pos>, usize)>::new();
+        const DIRS: [Pos; 4] = [
+            Pos {x: 1, y: 0},
+            Pos {x: -1, y: 0},
+            Pos {x: 0, y: 1},
+            Pos {x: 0, y: -1}
+        ];
+        
+        for dir in DIRS
+        {
+            let targets = move_on_map(robot_map, positions, &dir);
+            result.push((targets, 1));
+        }
+        return result;
+    };
+
+    let heuristic = |positions: &Vec<Pos>|
+    {
+        let mut dist = 0;
+        for i in 0..len
+        {
+            dist += manhattan_distance(&positions[i], &finish[i]);
+        }
+        return dist;
+    };
+
+    let success = |positions: &Vec<Pos>|
+    {
+        return *positions == finish;
+    };
+
+    let path = astar(
+        &start, 
+        successors, 
+        heuristic, 
+        success);
+
+    
+    if path.is_none() == false
+    {
+        println!("Path {:?}", path);
+        total += path.unwrap().0.len() - 1;
+    }
+
+    return total;
+}
+
+fn move_on_map(map: &RobotMap, positions: &Vec<Pos>, amount: &Pos) -> Vec<Pos>
+{
+    let mut targets = Vec::<Pos>::new();
+    for pos in positions
+    {
+        let target = map.move_on_map(pos, amount);
+        targets.push(target);
+    }
+
+    return targets;
 }
