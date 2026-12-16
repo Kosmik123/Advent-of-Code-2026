@@ -1,5 +1,7 @@
 use std::fs;
 
+use crate::day11::reverse_execute_program;
+
 mod day1;
 mod day2;
 mod day3;
@@ -24,7 +26,7 @@ fn main()
     let input = load_input(day);
 
     // Test
-    let location = day11::run(&input, 2026);
+    let location = day11::execute_program(&input, 2026);
 
     if day == 0
     {
@@ -32,4 +34,7 @@ fn main()
     }
 
     println!("{location}");
+
+    let numbers = reverse_execute_program(&input, 2026);
+    println!("There are {} locations: {:?}", numbers.len(), numbers);
 }

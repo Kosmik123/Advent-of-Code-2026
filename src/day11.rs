@@ -1,3 +1,5 @@
+use std::{collections::HashSet, fs::File, io::BufWriter, io::Write};
+
 #[derive(Debug)]
 enum Operation 
 {
@@ -17,7 +19,7 @@ impl Operation
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 enum Condition 
 {
     None,
@@ -58,21 +60,67 @@ impl Instruction
     }
 }
 
-pub fn run(input: &str, item_number: i64) -> i64
+pub fn execute_program(input: &str, item_number: i64) -> i64
+{
+    let program = parse_program(input);
+
+    let mut acc = item_number;
+    for instr in program
+    {
+        acc = instr.evaluate(&acc);
+    }
+    return acc;
+}
+
+pub fn reverse_execute_program(input: &str, location_id: i64) -> Vec<i64>
+{
+    let program = parse_program(input);
+    let mut acc_states = HashSet::<i64>::new();
+    acc_states.insert(location_id);
+    for (i, instr) in program.iter().enumerate().rev()
+    {
+        println! ("Inversing {}/{} instruction. States count: {}.", i, program.len(), acc_states.len());
+
+        let mut prev_acc_states = HashSet::<i64>::new();
+        for acc in acc_states
+        {
+            let mut prev_accs = inverse_execute_instruction(instr, &acc);
+            for prev_acc in prev_accs
+            {
+                prev_acc_states.insert(prev_acc);
+            }
+        }
+
+        File::create(format!("BeforeInstruction{:0>3}.txt", i)).and_then(|file|
+        {
+            let mut writer = BufWriter::new(file);
+            for prev_acc_state in &prev_acc_states
+            {
+                writeln!(writer, "{}", prev_acc_state)?;
+            }
+            writer.flush()?; 
+            Ok(())
+        }).unwrap_or_default();
+
+        acc_states = prev_acc_states;
+    }
+
+    let mut sources_list: Vec<i64> = acc_states.into_iter().collect();
+    sources_list.sort();
+    return sources_list;
+}
+
+fn parse_program(text: &str) -> Vec<Instruction>
 {
     let mut program = Vec::<Instruction>::new();
-    for line in input.lines()
+    for line in text.lines()
     {
         let eq_index = line.find('=').unwrap();
         let instruction = line[(eq_index + 1)..].trim();
         let instruction = parse_instruction(instruction);
-        println!("{:?}", &instruction);
         program.push(instruction);
     }
-
-    let mut acc = item_number;
-    acc = execute_program(&program, acc);   
-    return acc;
+    return program;
 }
 
 fn parse_instruction(mut instruction_text: &str) -> Instruction
@@ -135,13 +183,34 @@ fn parse_operation(text: &str) -> Operation
     return Operation::AddToAcc(0);
 }
 
-fn execute_program(program: &[Instruction], acc: i64) -> i64
+fn inverse_execute_instruction(instruction: &Instruction, target: &i64) -> Vec<i64>
 {
-    let mut acc = acc;
-    for instr in program
+    let mut sources = Vec::<i64>::new();
+
+    if instruction.condition.check(target) == false
     {
-        acc = instr.evaluate(&acc);
+        sources.push(*target);
     }
 
-    return acc;
+    let source: i64;
+    match instruction.operation
+    {
+        Operation::SubAccFrom(sub) =>
+        {   
+            // target = sub - source
+            source = sub - target;
+        },
+        Operation::AddToAcc(add) => 
+        {
+            // target = source + add
+            source = target - add;
+        },
+    } 
+
+    if instruction.condition.check(&source)
+    {
+        sources.push(source);
+    }
+
+    return sources;
 }
