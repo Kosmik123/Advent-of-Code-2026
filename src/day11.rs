@@ -1,13 +1,13 @@
 #[derive(Debug)]
 enum Operation 
 {
-    SubAccFrom(i32),
-    AddToAcc(i32),
+    SubAccFrom(i64),
+    AddToAcc(i64),
 }
 
 impl Operation
 {
-    pub fn get_result(&self, acc: &i32) -> i32
+    pub fn get_result(&self, acc: &i64) -> i64
     {
         return match self
         {
@@ -21,13 +21,13 @@ impl Operation
 enum Condition 
 {
     None,
-    AccGreater(i32),
-    AccLess(i32),
+    AccGreater(i64),
+    AccLess(i64),
 }
 
 impl Condition
 {
-    pub fn check(&self, acc: &i32) -> bool
+    pub fn check(&self, acc: &i64) -> bool
     {
         return match self
         {
@@ -47,7 +47,7 @@ struct Instruction
 
 impl Instruction
 {
-    pub fn evaluate(&self, acc: &i32) -> i32
+    pub fn evaluate(&self, acc: &i64) -> i64
     {
         if self.condition.check(acc)
         {
@@ -58,7 +58,7 @@ impl Instruction
     }
 }
 
-pub fn run(input: &str, item_number: i32) -> i32
+pub fn run(input: &str, item_number: i64) -> i64
 {
     let mut program = Vec::<Instruction>::new();
     for line in input.lines()
@@ -101,13 +101,13 @@ fn parse_condition(text: &str) -> Condition
     if text.contains(GT)
     {
         let (_, rhs) = text.split_once(GT).unwrap();
-        let cond_num = rhs.trim().parse::<i32>().unwrap();
+        let cond_num = rhs.trim().parse::<i64>().unwrap();
         return Condition::AccGreater(cond_num);
     }
     else if text.contains(LT)
     {
         let (_, rhs) = text.split_once(LT).unwrap();
-        let cond_num = rhs.trim().parse::<i32>().unwrap();
+        let cond_num = rhs.trim().parse::<i64>().unwrap();
         return Condition::AccLess(cond_num);
     }
 
@@ -122,20 +122,20 @@ fn parse_operation(text: &str) -> Operation
     if text.contains(PLUS)
     {
         let (_, rhs) = text.split_once(PLUS).unwrap();
-        let add = rhs.trim().parse::<i32>().unwrap();
+        let add = rhs.trim().parse::<i64>().unwrap();
         return Operation::AddToAcc(add);
     }
     else if text.contains(MINUS)
     {
         let (lhs, _) = text.split_once(MINUS).unwrap();
-        let sub = lhs.trim().parse::<i32>().unwrap();
+        let sub = lhs.trim().parse::<i64>().unwrap();
         return Operation::SubAccFrom(sub);
     }
     
     return Operation::AddToAcc(0);
 }
 
-fn execute_program(program: &[Instruction], acc: i32) -> i32
+fn execute_program(program: &[Instruction], acc: i64) -> i64
 {
     let mut acc = acc;
     for instr in program
