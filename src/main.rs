@@ -9,6 +9,7 @@ mod day7;
 mod day8;
 
 mod day10;
+mod day11;
 
 fn load_input(day: u8) -> String
 {
@@ -19,8 +20,16 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let day = 10;
+    let day = 0;
     let input = load_input(day);
-    let instr_mult = day10::run(&input, true);
-    assert!(day != 10 || instr_mult == 39055785984);
+
+    // Test
+    let location = day11::run(&input, 2026);
+
+    if day == 0
+    {
+        assert_eq!(location, 3545);
+    }
+
+
 }
