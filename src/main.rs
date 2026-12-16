@@ -20,7 +20,7 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let day = 0;
+    let day = 11;
     let input = load_input(day);
 
     // Test
@@ -31,5 +31,5 @@ fn main()
         assert_eq!(location, 3545);
     }
 
-
+    println!("{location}");
 }
