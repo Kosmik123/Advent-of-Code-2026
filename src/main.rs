@@ -27,14 +27,16 @@ fn main()
 
     // Test
     let location = day11::execute_program(&input, 2026);
-
+    println!("Star 1: {location}");
     if day == 0
     {
         assert_eq!(location, 3545);
     }
 
-    println!("{location}");
-
-    let numbers = reverse_execute_program(&input, 2026);
-    println!("There are {} locations: {:?}", numbers.len(), numbers);
+    let sources_count = day11::count_sources(&input, 2026);
+    println!("Star 2: {sources_count}");
+    if day == 0
+    {
+        assert_eq!(sources_count, 40);
+    }
 }

@@ -72,6 +72,31 @@ pub fn execute_program(input: &str, item_number: i64) -> i64
     return acc;
 }
 
+pub fn count_sources(input: &str, location_id: i64) -> usize
+{
+    let program = parse_program(input);
+    let last_index = program.len() - 1;
+    return count_instruction_sources(&program, last_index, location_id);
+}
+
+fn count_instruction_sources(program: &Vec<Instruction>, instruction_index: usize, target: i64) -> usize
+{
+    let instruction = &program[instruction_index];
+    let sources = inverse_execute_instruction(instruction, &target);
+    if instruction_index == 0
+    {
+        return sources.len();
+    }
+
+    let mut count = 0;
+    for source in sources
+    {
+        count += count_instruction_sources(program, instruction_index - 1, source);
+    }
+    return count;
+}
+
+
 pub fn reverse_execute_program(input: &str, location_id: i64) -> Vec<i64>
 {
     let program = parse_program(input);
@@ -145,7 +170,6 @@ fn parse_condition(text: &str) -> Condition
 {
     const GT: &str = " > ";
     const LT: &str = " < ";
-
     if text.contains(GT)
     {
         let (_, rhs) = text.split_once(GT).unwrap();
@@ -166,7 +190,6 @@ fn parse_operation(text: &str) -> Operation
 {
     const PLUS: &str = " + ";
     const MINUS: &str = " - ";
-
     if text.contains(PLUS)
     {
         let (_, rhs) = text.split_once(PLUS).unwrap();
