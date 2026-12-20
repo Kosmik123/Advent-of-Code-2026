@@ -76,13 +76,21 @@ pub fn count_sources(input: &str, location_id: i64) -> usize
 {
     let program = parse_program(input);
     let last_index = program.len() - 1;
-    return count_instruction_sources(&program, last_index, location_id);
+    return count_instruction_sources(&program, last_index, location_id, 0, 0);
 }
 
-fn count_instruction_sources(program: &Vec<Instruction>, instruction_index: usize, target: i64) -> usize
+
+fn count_instruction_sources(program: &Vec<Instruction>, instruction_index: usize, target: i64, mut branch_count: u32, mut branch_depth: u8) -> usize
 {
     let instruction = &program[instruction_index];
     let sources = inverse_execute_instruction(instruction, &target);
+    
+    let is_branch =instruction.condition != Condition::None && sources.len() > 1; 
+    if is_branch
+    {
+        branch_depth += 1;
+    }
+    
     if instruction_index == 0
     {
         return sources.len();
@@ -91,8 +99,16 @@ fn count_instruction_sources(program: &Vec<Instruction>, instruction_index: usiz
     let mut count = 0;
     for source in sources
     {
-        count += count_instruction_sources(program, instruction_index - 1, source);
+        count += count_instruction_sources(program, instruction_index - 1, source, branch_count, branch_depth);
+        branch_count |= (1 << (30 - branch_depth));
     }
+
+    if is_branch
+    {
+        println!("{}%", (branch_count * 100) as f32 / (1 << 30) as f32);
+        branch_depth -= 1;
+    }
+
     return count;
 }
 
