@@ -10,6 +10,8 @@ mod day8;
 
 mod day10;
 
+mod day12;
+
 fn load_input(day: u8) -> String
 {
     let content = fs::read_to_string(format!("input/day{day}.txt"))
@@ -19,8 +21,7 @@ fn load_input(day: u8) -> String
 
 fn main()
 {
-    let day = 10;
+    let day = 12;
     let input = load_input(day);
-    let instr_mult = day10::run(&input, true);
-    assert!(day != 10 || instr_mult == 39055785984);
+    day12::run(&input);
 }

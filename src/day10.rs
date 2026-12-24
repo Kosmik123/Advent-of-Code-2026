@@ -23,7 +23,7 @@ pub fn run(input: &str, multi: bool) -> usize
     return total;
 }
 
-fn detect_newline_style(text: &str) -> Option<String>
+pub fn detect_newline_style(text: &str) -> Option<String>
 {
     if text.contains("\r\n\r\n") 
     {
